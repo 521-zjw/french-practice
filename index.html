@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法语跟读 · Atelier Français</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4F2ED;
+      --border: #E6E3DC;
+      --border-strong: #D1CCC2;
+
+      --navy: #1E3A5F;
+      --navy-hover: #162C49;
+      --navy-soft: #EEF2F7;
+      --navy-ring: rgba(30, 58, 95, 0.16);
+
+      --sage: #2A6B57;
+      --sage-soft: #ECF4F1;
+      --sage-border: #C5DFD5;
+
+      --accent-red: #B44343;
+      --accent-red-soft: #FBEFEF;
+
+      --amber: #9C6B1F;
+      --amber-soft: #FBF4E6;
+
+      --text: #1F242B;
+      --text-secondary: #565E6A;
+      --text-muted: #848D99;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(20, 26, 36, 0.04);
+      --shadow-md: 0 4px 14px rgba(20, 26, 36, 0.06);
+      --shadow-active: 0 0 0 2px var(--navy), 0 8px 20px rgba(30, 58, 95, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Tricolor hairline accent */
+    .tricolor-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #1E3A5F 0%, #1E3A5F 33.33%, #F0EFEA 33.33%, #F0EFEA 66.66%, #A83E3E 66.66%, #A83E3E 100%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 3px;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .stat-pill.streak strong {
+      color: var(--amber);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Overview Progress Strip */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-label span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--sage));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* TTS Notice Banner */
+    .notice-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #EBD7B1;
+      color: #6E4A10;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .notice-banner.visible {
+      display: flex;
+    }
+
+    .notice-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notice-close {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: inherit;
+      opacity: 0.7;
+      cursor: pointer;
+      padding: 2px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .notice-close:hover {
+      opacity: 1;
+    }
+
+    /* Category Navigation Pills */
+    .categories-wrap {
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 4px;
+    }
+
+    .categories-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .categories-list {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+
+    @media (min-width: 720px) {
+      .categories-list {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .cat-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .cat-pill.saved-pill .star-dot {
+      color: #C78C26;
+    }
+
+    .cat-pill.active.saved-pill .star-dot {
+      color: #FBD38D;
+    }
+
+    /* Control Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-primary.playing {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .btn-secondary.active {
+      background: var(--navy-soft);
+      border-color: rgba(30, 58, 95, 0.3);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 30px;
+    }
+
+    .speed-btn:hover {
+      color: var(--text);
+    }
+
+    .speed-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .voice-select-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .voice-select-row.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .voice-select {
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      max-width: 240px;
+    }
+
+    /* Section Header */
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-meta h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-meta p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .filter-toggle input {
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Cards List */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sentence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sentence-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .sentence-card.is-playing {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-active);
+    }
+
+    .sentence-card.is-mastered {
+      background: #FCFDFC;
+      border-color: var(--sage-border);
+    }
+
+    .sentence-card.is-mastered.is-playing {
+      border-color: var(--navy);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .tag-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .tag-badge.cat-label {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .mastered-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-corner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .mini-icon-btn.bookmarked {
+      color: #C78C26;
+      background: var(--amber-soft);
+    }
+
+    .mini-icon-btn.mastered {
+      color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    /* French text */
+    .fr-text {
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .fr-text:hover {
+      color: var(--navy);
+    }
+
+    /* Revealable blocks */
+    .ipa-line {
+      font-family: "Inter", "Lucida Sans Unicode", "DejaVu Sans", sans-serif;
+      font-size: 0.92rem;
+      color: var(--navy);
+      opacity: 0.85;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .zh-line {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .tip-box strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .hidden-mask {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .hidden-mask:hover {
+      color: var(--navy);
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .hidden-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Card Action Bar */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #F0EEEA;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .action-btn.play-btn {
+      background: var(--navy-soft);
+      border-color: rgba(30, 58, 95, 0.2);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .action-btn.play-btn:hover {
+      background: #E2E9F2;
+    }
+
+    .action-btn.play-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .action-btn.loop-btn.active {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .action-btn.record-btn.recording {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+    }
+
+    .record-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      display: inline-block;
+    }
+
+    .action-btn.record-btn.recording .record-dot {
+      background: #FFFFFF;
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+
+    /* Shadowing Comparison Panel */
+    .shadow-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #F8F7F4;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shadow-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shadow-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .shadow-status.recording {
+      color: var(--accent-red);
+    }
+
+    .shadow-status.ready {
+      color: var(--sage);
+    }
+
+    .shadow-compare-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-audio-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .mini-audio-btn.user-play {
+      border-color: var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .mini-audio-btn.user-play:hover {
+      background: #DFEDE8;
+    }
+
+    .mini-audio-btn.danger-ghost {
+      color: var(--text-muted);
+      border-color: transparent;
+      background: transparent;
+      padding: 6px 8px;
+    }
+
+    .mini-audio-btn.danger-ghost:hover {
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+    }
+
+    /* Speech recognition result */
+    .asr-box {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .asr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .asr-score {
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .asr-score.high {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .asr-score.mid {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .asr-score.low {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    .asr-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .word-chip {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .word-chip.ok {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .word-chip.miss {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h4 {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .text-link-btn:hover {
+      color: var(--navy);
+    }
+
+    .text-link-btn.danger:hover {
+      color: var(--accent-red);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1F242B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 30, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .guide-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .guide-item strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 10px 12px;
+      }
+
+      .brand-text p {
+        display: none;
+      }
+
+      .stat-pill {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+
+      .container {
+        padding: 14px 12px 48px;
+      }
+
+      .sentence-card {
+        padding: 15px 14px;
+      }
+
+      .fr-text {
+        font-size: 1.16rem;
+      }
+
+      .toolbar {
+        padding: 10px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .btn-primary, .btn-secondary {
+        font-size: 12.5px;
+        padding: 7px 11px;
+      }
+
+      .action-btn {
+        flex: 1 1 auto;
+        font-size: 12.5px;
+        padding: 8px 10px;
+      }
+
+      .speed-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .speed-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FR</div>
+        <div class="brand-text">
+          <h1>法语跟读</h1>
+          <p>Atelier Français · 专为中文学习者设计</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill" title="已掌握句子进度">
+          <span>掌握</span>
+          <strong id="headerMastered">0/38</strong>
+        </div>
+        <div class="stat-pill streak" title="连续学习天数">
+          <span>连续</span>
+          <strong id="headerStreak">0天</strong>
+        </div>
+        <button type="button" class="icon-btn" id="openGuideBtn" title="法语发音要点速查" aria-label="法语发音要点速查">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overall Progress -->
+    <section class="progress-card" aria-label="学习进度">
+      <div class="progress-top">
+        <div class="progress-label">
+          <h2>整体学习进度</h2>
+          <span id="todayPracticeLabel">今日已练习 0 次 · 无需登录，进度自动保存在本地浏览器</span>
+        </div>
+        <div class="progress-pct" id="progressPct">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Notice banner if browser lacks fr-FR voice -->
+    <div class="notice-banner" id="ttsNotice" role="status">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div id="ttsNoticeText">
+        当前浏览器未检测到法语 (fr-FR) 语音包，可能会使用默认语音或无声。建议使用最新版 Chrome、Edge 或 Safari 浏览，或在系统设置中下载「法语（法国）」离线语音包。
+      </div>
+      <button type="button" class="notice-close" id="closeTtsNotice" aria-label="关闭提示">&times;</button>
+    </div>
+
+    <!-- Category Pills -->
+    <nav class="categories-wrap" aria-label="学习场景分类">
+      <div class="categories-list" id="categoriesList"></div>
+    </nav>
+
+    <!-- Global Controls Toolbar -->
+    <section class="toolbar" aria-label="播放与显示控制">
+      <div class="toolbar-group">
+        <button type="button" class="btn-primary" id="playAllBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>全部连播</span>
+        </button>
+
+        <div class="speed-group" role="group" aria-label="语速选择">
+          <button type="button" class="speed-btn" data-speed="0.7">0.7x</button>
+          <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
+          <button type="button" class="speed-btn" data-speed="1">1.0x</button>
+          <button type="button" class="speed-btn" data-speed="1.2">1.2x</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn-secondary" id="toggleZhBtn" aria-pressed="true">中文</button>
+        <button type="button" class="btn-secondary" id="toggleIpaBtn" aria-pressed="true">音标</button>
+        <button type="button" class="btn-secondary" id="toggleTipBtn" aria-pressed="true">发音提示</button>
+      </div>
+    </section>
+
+    <!-- Optional Voice Selector (shown if multiple French voices exist) -->
+    <div class="voice-select-row" id="voiceSelectRow">
+      <label for="voiceSelect">法语发音人：</label>
+      <select id="voiceSelect" class="voice-select"></select>
+    </div>
+
+    <!-- Section Header -->
+    <div class="section-meta">
+      <div>
+        <h3 id="sectionTitle">基础问候与自我介绍</h3>
+        <p id="sectionDesc">掌握最自然的法语开场白、礼貌表达与鼻化元音入门。</p>
+      </div>
+      <label class="filter-toggle">
+        <input type="checkbox" id="hideMasteredToggle" />
+        <span>仅看未掌握</span>
+      </label>
+    </div>
+
+    <!-- Sentences List -->
+    <section class="cards-list" id="cardsList" aria-live="polite"></section>
+  </main>
+
+  <footer class="app-footer">
+    <span>提示：点击任意法语句子可直接听读；关闭「中文 / 音标」即可开启纯听力模式。</span>
+    <div class="footer-links">
+      <button type="button" class="text-link-btn" id="footerGuideBtn">发音速查</button>
+      <button type="button" class="text-link-btn danger" id="resetProgressBtn">重置本地进度</button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pronunciation Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-box">
+      <h3 id="guideModalTitle">中文学习者法语发音速查</h3>
+      <p>抓住以下 4 个核心差异，法语听力和跟读会立刻清晰很多：</p>
+      <div class="guide-item">
+        <strong>1. 连读 (Liaison) &amp; 联诵 (Enchaînement)</strong>
+        前词词尾原本不发音的辅音（如 s, t, n, d）遇到后词元音开头时常常连起来读：<code>vous avez</code> → /vu.z‿a.ve/（s 浊化成 z）。
+      </div>
+      <div class="guide-item">
+        <strong>2. 小舌音 /ʁ/</strong>
+        不用像中文一样卷舌，也不要刻意大声“吐痰”。想象轻含一口水、用舌根后部和悬雍垂轻轻摩擦发出柔和的“呵”气流声即可。
+      </div>
+      <div class="guide-item">
+        <strong>3. 鼻化元音 (/ɑ̃/ /ɛ̃/ /ɔ̃/)</strong>
+        如 <code>en/an</code>, <code>in/un</code>, <code>on</code>，发音时气流同时从口腔和鼻腔出去，千万不要把后面的 n 或 m 读成收尾音！
+      </div>
+      <div class="guide-item">
+        <strong>4. 词尾辅音与重音节奏</strong>
+        多数词尾辅音不发音（记住 C-R-O-W-F 通常发音）。法语每个词重音相对均匀，整句节奏稳稳落在意群最后一个发音音节上。
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="closeGuideModalBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle">重置本地学习进度？</h3>
+      <p>这将清空已掌握标记、收藏的生词句以及连续学习天数记录。操作仅影响当前浏览器，且无法撤销。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelResetBtn">取消</button>
+        <button type="button" class="btn-primary" id="confirmResetBtn" style="background: var(--accent-red); border-color: var(--accent-red);">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================
+         CURATED CONTENT DATASET
+         ======================== */
+      const CATEGORIES = [
+        {
+          id: 'greetings',
+          name: '基础问候与自我介绍',
+          desc: '掌握最自然的法语开场白、礼貌表达与鼻化元音入门。',
+          items: [
+            {
+              id: 'g1',
+              fr: 'Bonjour, comment allez-vous ?',
+              ipa: '/bɔ̃.ʒuʁ | kɔ.mɑ̃.t‿a.le vu/',
+              tip: '注意 <strong>comment allez</strong> 的 <strong>t</strong> 发生连读 /t‿a/；<strong>Bonjour</strong> 里的 <strong>on</strong> 是鼻化元音 /ɔ̃/，结尾 <strong>r</strong> 为柔和的小舌音。',
+              zh: '您好，您近来好吗？',
+              tag: '连读 · 鼻化元音'
+            },
+            {
+              id: 'g2',
+              fr: 'Je m’appelle Lin, je viens de Chine.',
+              ipa: '/ʒə ma.pɛl lin | ʒə vjɛ̃ də ʃin/',
+              tip: '<strong>Je m’appelle</strong> 出现省音，连成 /ʒə.ma.pɛl/；<strong>viens</strong> 中的 <strong>ien</strong> 读 /jɛ̃/，词尾 <strong>s</strong> 不发音；<strong>Chine</strong> 的 <strong>ch</strong> 读轻柔的 /ʃ/（类似“嘘”）。',
+              zh: '我叫林，来自中国。',
+              tag: '省音 · 鼻化元音'
+            },
+            {
+              id: 'g3',
+              fr: 'Enchanté de faire votre connaissance.',
+              ipa: '/ɑ̃.ʃɑ̃.te də fɛʁ vɔ.tʁə kɔ.nɛ.sɑ̃s/',
+              tip: '全句包含三个 /ɑ̃/ 鼻化元音（en/an）；注意 <strong>votre</strong> 和 <strong>faire</strong> 的小舌音 /ʁ/ 轻带而过即可，不要发得太重。',
+              zh: '很高兴认识您。',
+              tag: '鼻化元音 · 礼貌'
+            },
+            {
+              id: 'g4',
+              fr: 'Merci beaucoup, c’est très gentil.',
+              ipa: '/mɛʁ.si bo.ku | sɛ tʁɛ ʒɑ̃.ti/',
+              tip: '<strong>beaucoup</strong> 的 <strong>eau</strong> 读圆唇的 /o/，词尾 <strong>p</strong> 不发音；<strong>gentil</strong> 的词尾 <strong>l</strong> 同样不发音，读作 /ʒɑ̃.ti/。',
+              zh: '非常感谢，您真好。',
+              tag: '词尾不发音'
+            },
+            {
+              id: 'g5',
+              fr: 'Excusez-moi, je ne parle pas encore très bien français.',
+              ipa: '/ɛk.sky.ze mwa | ʒə nə paʁl pa.z‿ɑ̃.kɔʁ tʁɛ bjɛ̃ fʁɑ̃.sɛ/',
+              tip: '核心连读点：<strong>pas encore</strong> 中间的 <strong>s</strong> 浊化成 /z/；<strong>français</strong> 里的 <strong>ç</strong>（软音符）读 /s/，不读 /k/。',
+              zh: '不好意思，我法语还说得不太好。',
+              tag: '连读 · 软音符'
+            },
+            {
+              id: 'g6',
+              fr: 'Bonne journée et à bientôt !',
+              ipa: '/bɔn ʒuʁ.ne e a bjɛ̃.to/',
+              tip: '<strong>Bonne</strong> 的阴性词尾让 <strong>n</strong> 发音清晰（非鼻化），与阳性的 <strong>bon</strong> /bɔ̃/ 区别开；<strong>bientôt</strong> 词尾 <strong>t</strong> 不发音。',
+              zh: '祝您一天愉快，回头见！',
+              tag: '阴阳对比'
+            }
+          ]
+        },
+        {
+          id: 'cafe',
+          name: '咖啡馆与点餐',
+          desc: '巴黎咖啡馆实用对话，重点练习点餐高频句与礼貌尾音。',
+          items: [
+            {
+              id: 'c1',
+              fr: 'Bonjour, je voudrais un café allongé, s’il vous plaît.',
+              ipa: '/bɔ̃.ʒuʁ | ʒə vu.dʁɛ.z‿œ̃ ka.fe a.lɔ̃.ʒe | sil vu plɛ/',
+              tip: '<strong>je voudrais un</strong> 可轻读连读 /z‿œ̃/；在法国点餐一定先说 <strong>Bonjour</strong>、结尾加 <strong>s’il vous plaît</strong>（/sil vu plɛ/）。',
+              zh: '您好，我想要一杯美式（淡）咖啡，谢谢。',
+              tag: '高频礼貌 · 连读'
+            },
+            {
+              id: 'c2',
+              fr: 'Est-ce que je peux voir la carte ?',
+              ipa: '/ɛs.kə ʒə pø vwaʁ la kaʁt/',
+              tip: '<strong>Est-ce que</strong> 是最常用的疑问句开头，整体读作轻快的 /ɛs.kə/；<strong>peux</strong> 中的 <strong>eu</strong> 嘴唇要圆起来像发“鹅”的口型。',
+              zh: '请问我可以看一下菜单吗？',
+              tag: '疑问结构 · 圆唇音'
+            },
+            {
+              id: 'c3',
+              fr: 'Qu’est-ce que vous me recommandez aujourd’hui ?',
+              ipa: '/kɛs.kə vu mə ʁə.kɔ.mɑ̃.de o.ʒuʁ.dɥi/',
+              tip: '<strong>aujourd’hui</strong> 里的 <strong>ui</strong> /ɥi/ 要从撮口 /y/ 快速滑向 /i/，口型收紧，切忌读成英语的“we”。',
+              zh: '您今天有什么推荐的吗？',
+              tag: '半元音 /ɥ/'
+            },
+            {
+              id: 'c4',
+              fr: 'Un verre d’eau du robinet, s’il vous plaît.',
+              ipa: '/œ̃ vɛʁ do dy ʁɔ.bi.nɛ | sil vu plɛ/',
+              tip: '<strong>d’eau</strong> 里的 <strong>eau</strong> 读 /o/；<strong>du</strong> 的 <strong>u</strong> 是法语经典撮口音 /y/（类似中文“鱼”但嘴唇更往前嘟）。',
+              zh: '请给我一杯免费的直饮水（自来水）。',
+              tag: '撮口音 /y/'
+            },
+            {
+              id: 'c5',
+              fr: 'Ce sera tout, merci.',
+              ipa: '/sə sə.ʁa tu | mɛʁ.si/',
+              tip: '<strong>tout</strong> 词尾 <strong>t</strong> 不发音，<strong>ou</strong> 读后元音 /u/（口型小而圆）；注意区分 <strong>tout</strong> /tu/ 与 <strong>tu</strong> /ty/。',
+              zh: '就这些了，谢谢。',
+              tag: '音素对比 u/y'
+            },
+            {
+              id: 'c6',
+              fr: 'L’addition, s’il vous plaît.',
+              ipa: '/la.di.sjɔ̃ | sil vu plɛ/',
+              tip: '<strong>-tion</strong> 在法语中通常读 /sjɔ̃/（不是英语的 /ʃən/）；整句语调在 <strong>plaît</strong> 处微微上扬显得柔和礼貌。',
+              zh: '请结账，谢谢。',
+              tag: '常见后缀 -tion'
+            },
+            {
+              id: 'c7',
+              fr: 'Est-ce que je peux payer par carte ?',
+              ipa: '/ɛs.kə ʒə pø pɛ.je paʁ kaʁt/',
+              tip: '<strong>payer</strong> 的 <strong>ay</strong> 发 /ɛj/ 滑音，词尾 <strong>er</strong> 读 /e/；整句可简化成日常说法 <strong>Par carte, s’il vous plaît ?</strong>',
+              zh: '我可以刷卡支付吗？',
+              tag: '滑音 · 实用'
+            }
+          ]
+        },
+        {
+          id: 'travel',
+          name: '出行与问路',
+          desc: '地铁、火车站与街头问路核心句型，训练清晰抓关键词的能力。',
+          items: [
+            {
+              id: 't1',
+              fr: 'Excusez-moi, où se trouve la station de métro la plus proche ?',
+              ipa: '/ɛk.sky.ze mwa | u sə tʁuv la sta.sjɔ̃ də me.tʁo la ply pʁɔʃ/',
+              tip: '<strong>station</strong> 里的 <strong>s</strong> 和 <strong>t</strong> 清晰利落，<strong>t</strong> 不送气（接近中文“大”的声母）；<strong>proche</strong> 结尾 <strong>e</strong> 帮助 <strong>ch</strong> /ʃ/ 发完整。',
+              zh: '打扰一下，最近的地铁站在哪里？',
+              tag: '不送气清音'
+            },
+            {
+              id: 't2',
+              fr: 'Pour aller au Louvre, c’est par où ?',
+              ipa: '/puʁ a.le o luvʁ | sɛ paʁ u/',
+              tip: '<strong>Pour aller</strong> 发生联诵 /pu.ʁ‿a.le/，词尾 <strong>r</strong> 自然过渡到下一个音节的开头。',
+              zh: '去卢浮宫往哪边走？',
+              tag: '联诵'
+            },
+            {
+              id: 't3',
+              fr: 'C’est à cinq minutes à pied tout droit.',
+              ipa: '/sɛ.t‿a sɛ̃k mi.ny.t‿a pje tu dʁwa/',
+              tip: '<strong>C’est à</strong> 连读 /sɛ.t‿a/；<strong>cinq</strong> 这里 <strong>q</strong> 发 /k/；<strong>droit</strong> 的 <strong>oi</strong> 固定读 /wa/，词尾 <strong>t</strong> 不发音。',
+              zh: '直走步行五分钟就到了。',
+              tag: 'oi /wa/ · 连读'
+            },
+            {
+              id: 't4',
+              fr: 'Est-ce que le train pour Lyon est à l’heure ?',
+              ipa: '/ɛs.kə lə tʁɛ̃ puʁ ljɔ̃ ɛ.t‿a lœʁ/',
+              tip: '<strong>train</strong> 是鼻化元音 /ɛ̃/；<strong>est à l’heure</strong> 连读成 /ɛ.t‿a lœʁ/，<strong>h</strong> 永远不发音。',
+              zh: '去里昂的火车准点吗？',
+              tag: '静音 h · 连读'
+            },
+            {
+              id: 't5',
+              fr: 'Un billet aller-retour, s’il vous plaît.',
+              ipa: '/œ̃ bi.jɛ a.le ʁə.tuʁ | sil vu plɛ/',
+              tip: '<strong>billet</strong> 中的 <strong>ill</strong> 读半元音 /j/（类似“耶”的起始音），不要读成英语的 /l/！',
+              zh: '请给我一张往返票。',
+              tag: 'ill /j/ 音'
+            },
+            {
+              id: 't6',
+              fr: 'Pouvez-vous me le montrer sur la carte ?',
+              ipa: '/pu.ve vu mə lə mɔ̃.tʁe syʁ la kaʁt/',
+              tip: '连续三个轻音节 <strong>me le</strong> 读得短促而柔和，重音落在 <strong>montrer</strong> 和 <strong>carte</strong> 上。',
+              zh: '您能在地图上指给我看吗？',
+              tag: '句尾重音'
+            }
+          ]
+        },
+        {
+          id: 'shopping',
+          name: '购物与日常交流',
+          desc: '试衣、询价与结账场景，练习流畅的日常语速与数字表达。',
+          items: [
+            {
+              id: 's1',
+              fr: 'Combien coûte ce pull, s’il vous plaît ?',
+              ipa: '/kɔ̃.bjɛ̃ kut sə pyl | sil vu plɛ/',
+              tip: '<strong>Combien</strong> 中的 <strong>om</strong> 也是鼻化元音 /ɔ̃/；<strong>pull</strong> 虽然来自英语，法语里常读撮口音 /pyl/。',
+              zh: '请问这件毛衣多少钱？',
+              tag: '高频询价'
+            },
+            {
+              id: 's2',
+              fr: 'Je regarde juste, merci.',
+              ipa: '/ʒə ʁə.ɡaʁd ʒyst | mɛʁ.si/',
+              tip: '<strong>regarde</strong> 里的 <strong>g</strong> 在 a 前发浊音 /ɡ/，与 <strong>juste</strong> 开头的 /ʒ/（声带振动）形成练习对比。',
+              zh: '我只是随便看看，谢谢。',
+              tag: '浊辅音 /ʒ/ /ɡ/'
+            },
+            {
+              id: 's3',
+              fr: 'Est-ce que vous avez une taille au-dessus ?',
+              ipa: '/ɛs.kə vu.z‿a.ve yn taj o də.sy/',
+              tip: '<strong>vous avez</strong> 必读连读 /vu.z‿a.ve/；<strong>taille</strong> 的 <strong>ille</strong> 读 /j/；<strong>au-dessus</strong> 意为“大一号”，读作 /o də.sy/。',
+              zh: '请问您这件有大一码的吗？',
+              tag: '必读连读'
+            },
+            {
+              id: 's4',
+              fr: 'Puis-je l’essayer ?',
+              ipa: '/pɥiʒ lɛ.sɛ.je/',
+              tip: '非常优雅的书面/礼貌表达，也可以说更口语的 <strong>Je peux l’essayer ?</strong>；注意 <strong>essayer</strong> 读 /ɛ.sɛ.je/。',
+              zh: '我可以试穿一下吗？',
+              tag: '礼貌倒装'
+            },
+            {
+              id: 's5',
+              fr: 'Je vais le prendre.',
+              ipa: '/ʒə vɛ lə pʁɑ̃dʁ/',
+              tip: '<strong>vais</strong> 的 <strong>ai</strong> 读 /ɛ/；<strong>prendre</strong> 词尾是 /dʁ/ 辅音群，轻轻带出 /ʁ/ 气流即可，不要加多余元音“德勒”。',
+              zh: '我就买这件了。',
+              tag: '辅音群'
+            },
+            {
+              id: 's6',
+              fr: 'Vous acceptez les paiements sans contact ?',
+              ipa: '/vu.z‿ak.sɛp.te le pɛ.mɑ̃ sɑ̃ kɔ̃.takt/',
+              tip: '<strong>Vous acceptez</strong> 连读 /vu.z‿ak/；<strong>contact</strong> 词尾的 <strong>ct</strong> 在法语中是少数需要清晰读出来的辅音组合 /kt/。',
+              zh: '请问支持非接触式（碰一碰）付款吗？',
+              tag: '连读 · 词尾例外'
+            }
+          ]
+        },
+        {
+          id: 'pronunciation',
+          name: '高频发音难点与连读技巧',
+          desc: '集中攻克中国学习者最容易忽略的连读、浊化、静音 h 与鼻化元音。',
+          items: [
+            {
+              id: 'p1',
+              fr: 'Nous avons un rendez-vous à neuf heures.',
+              ipa: '/nu.z‿a.vɔ̃.z‿œ̃ ʁɑ̃.de.vu a nœ.v‿œʁ/',
+              tip: '超级连读练习！① <strong>Nous avons</strong> (z) ② <strong>avons un</strong> (z) ③ <strong>neuf heures</strong> 中 <strong>f</strong> 遇到 heures 特殊连读浊化成 /v/！',
+              zh: '我们九点钟有一个预约。',
+              tag: '连读三连击 · f→v'
+            },
+            {
+              id: 'p2',
+              fr: 'C’est un très bon ami à moi.',
+              ipa: '/sɛ.t‿œ̃ tʁɛ bɔ.n‿a.mi a mwa/',
+              tip: '<strong>bon ami</strong> 发生去鼻化连读：原本鼻化音 /bɔ̃/ 的 <strong>n</strong> 划到后面，变成清晰的 /bɔ.n‿a.mi/。',
+              zh: '他是我非常好的朋友。',
+              tag: '去鼻化连读'
+            },
+            {
+              id: 'p3',
+              fr: 'Ils habitent à Paris depuis trois ans.',
+              ipa: '/il.z‿a.bi.t‿a pa.ʁi də.pɥi tʁwa.z‿ɑ̃/',
+              tip: '<strong>Ils habitent</strong> 浊化成 /il.z‿a/（静音 h 允许连读）；<strong>trois ans</strong> 连读成 /tʁwa.z‿ɑ̃/；注意 <strong>-ent</strong> 在动词复数第三人称结尾不发音！',
+              zh: '他们在巴黎住了三年了。',
+              tag: '动词 -ent 不发音'
+            },
+            {
+              id: 'p4',
+              fr: 'Je voudrais un croissant et un jus d’orange.',
+              ipa: '/ʒə vu.dʁɛ.z‿œ̃ kʁwa.sɑ̃ e œ̃ ʒy dɔ.ʁɑ̃ʒ/',
+              tip: '重要禁忌：连词 <strong>et</strong> 后永远<strong>不能连读</strong>！不要把 et un 读成 /ɛ.t‿œ̃/，而要清晰断开为 /e œ̃/。',
+              zh: '我想要一个可颂和一杯橙汁。',
+              tag: '禁止连读规则'
+            },
+            {
+              id: 'p5',
+              fr: 'Un grand homme est arrivé hier soir.',
+              ipa: '/œ̃ ɡʁɑ̃.t‿ɔm ɛ.t‿a.ʁi.ve jɛʁ swaʁ/',
+              tip: '连读清音化特例：<strong>grand</strong> 结尾的 <strong>d</strong> 在连读时读作清音 /t/，即 /ɡʁɑ̃.t‿ɔm/（不是 /d/）。',
+              zh: '一位伟人昨晚到了。',
+              tag: 'd→t 连读'
+            },
+            {
+              id: 'p6',
+              fr: 'Il fait vraiment très froid en hiver.',
+              ipa: '/il fɛ vʁɛ.mɑ̃ tʁɛ fʁwa ɑ̃.n‿i.vɛʁ/',
+              tip: '小舌音密集训练：<strong>vraiment / très / froid / hiver</strong>；注意 <strong>en hiver</strong> 连读成 /ɑ̃.n‿i.vɛʁ/。',
+              zh: '冬天天气真的很冷。',
+              tag: '小舌音强化'
+            },
+            {
+              id: 'p7',
+              fr: 'Vingt et un euros, s’il vous plaît.',
+              ipa: '/vɛ̃.t‿e.œ̃.n‿ø.ʁo | sil vu plɛ/',
+              tip: '数字连读考点：<strong>Vingt et un</strong> 的 <strong>t</strong> 读出来 /vɛ̃.t‿e.œ̃/，但 <strong>et</strong> 后面不与 un 连读；<strong>un euros</strong> 在口语中常见 /n‿ø/。',
+              zh: '二十一欧元，谢谢。',
+              tag: '数字连读'
+            }
+          ]
+        },
+        {
+          id: 'polite',
+          name: '职场与礼貌沟通',
+          desc: '得体、柔和且地道的法语协作与请求表达。',
+          items: [
+            {
+              id: 'w1',
+              fr: 'Pourriez-vous répéter un peu plus lentement ?',
+              ipa: '/pu.ʁje vu ʁe.pe.te œ̃ pø ply lɑ̃t.mɑ̃/',
+              tip: '用条件式 <strong>Pourriez-vous</strong> 语气非常委婉；<strong>plus</strong> 在形容词/副词前通常 <strong>s</strong> 不发音，读 /ply/。',
+              zh: '您能稍微慢一点再重复一遍吗？',
+              tag: '条件式礼貌'
+            },
+            {
+              id: 'w2',
+              fr: 'Je suis désolé pour le retard.',
+              ipa: '/ʒə sɥi de.zɔ.le puʁ lə ʁə.taʁ/',
+              tip: '<strong>suis</strong> 里的 <strong>ui</strong> /ɥi/ 快速收紧；<strong>désolé</strong> 的两个 <strong>s</strong> 在元音之间浊化成 /z/。',
+              zh: '很抱歉我迟到了。',
+              tag: '元音间 s→z'
+            },
+            {
+              id: 'w3',
+              fr: 'On se retrouve demain à dix heures ?',
+              ipa: '/ɔ̃ sə ʁə.tʁuv də.mɛ̃ a di.z‿œʁ/',
+              tip: '<strong>dix heures</strong> 是典型数字连读：<strong>x</strong> 浊化成 /z/，读作 /di.z‿œʁ/。',
+              zh: '我们明天十点见面可以吗？',
+              tag: 'x→z 连读'
+            },
+            {
+              id: 'w4',
+              fr: 'N’hésitez pas si vous avez des questions.',
+              ipa: '/ne.zi.te pa si vu.z‿a.ve de kɛs.tjɔ̃/',
+              tip: '<strong>questions</strong> 里的 <strong>tion</strong> 在 s 后面特殊读 /tjɔ̃/（不读 /sjɔ̃/），这是个很实用的细节！',
+              zh: '如果您有任何问题，请随时告诉我。',
+              tag: '高频职场句'
+            },
+            {
+              id: 'w5',
+              fr: 'C’est noté, je m’en occupe tout de suite.',
+              ipa: '/sɛ nɔ.te | ʒə mɑ̃.n‿ɔ.kyp tut sɥit/',
+              tip: '<strong>tout de suite</strong> 是法语母语者高频连读词组，中间的 <strong>e</strong> 常弱化省略，读成干脆利落的 /tut sɥit/。',
+              zh: '收到，我马上处理。',
+              tag: '吞音连读'
+            },
+            {
+              id: 'w6',
+              fr: 'Passez une excellente semaine !',
+              ipa: '/pa.se yn ɛk.sɛ.lɑ̃t sə.mɛn/',
+              tip: '<strong>excellente</strong> 的 <strong>xc</strong> 读 /ks/；在邮件和道别时使用比简单的 au revoir 更温暖自然。',
+              zh: '祝您本周一切顺利！',
+              tag: '地道道别'
+            }
+          ]
+        }
+      ];
+
+      const ALL_ITEMS = CATEGORIES.flatMap(cat =>
+        cat.items.map(item => ({ ...item, categoryId: cat.id, categoryName: cat.name }))
+      );
+
+      /* ========================
+         STATE & LOCAL STORAGE
+         ======================== */
+      const STORAGE_KEY = 'atelier_francais_state_v1';
+
+      const defaultState = () => ({
+        activeCategory: 'greetings',
+        speed: 0.85,
+        showZh: true,
+        showIpa: true,
+        showTip: true,
+        hideMastered: false,
+        mastered: [],
+        bookmarked: [],
+        streak: 0,
+        lastActiveDate: null,
+        todayDate: todayStr(),
+        todayCount: 0,
+        selectedVoiceURI: ''
+      });
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function yesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState(), ...parsed };
+          if (!Array.isArray(merged.mastered)) merged.mastered = [];
+          if (!Array.isArray(merged.bookmarked)) merged.bookmarked = [];
+          // Reset daily count if day rolled over
+          if (merged.todayDate !== todayStr()) {
+            merged.todayDate = todayStr();
+            merged.todayCount = 0;
+          }
+          // Check streak expiration visually (if missed >1 day)
+          if (merged.lastActiveDate && merged.lastActiveDate !== todayStr() && merged.lastActiveDate !== yesterdayStr()) {
+            merged.streak = 0;
+          }
+          return merged;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or sandbox errors
+        }
+      }
+
+      let state = loadState();
+      const masteredSet = new Set(state.mastered);
+      const bookmarkedSet = new Set(state.bookmarked);
+
+      function recordActivity() {
+        const today = todayStr();
+        if (state.todayDate !== today) {
+          state.todayDate = today;
+          state.todayCount = 0;
+        }
+        state.todayCount += 1;
+        if (state.lastActiveDate !== today) {
+          if (state.lastActiveDate === yesterdayStr()) {
+            state.streak = (state.streak || 0) + 1;
+          } else {
+            state.streak = 1;
+          }
+          state.lastActiveDate = today;
+        }
+        saveState();
+        renderProgress();
+      }
+
+      /* Ephemeral UI / Audio / Shadowing state */
+      let revealedLocal = {}; // { itemId: { zh: bool, ipa: bool, tip: bool } }
+      let frenchVoices = [];
+      let activePlayId = null;
+      let loopingId = null;
+      let loopTimer = null;
+      let isPlayingAll = false;
+      let playAllQueue = [];
+      let playAllIndex = 0;
+
+      // Recording / Shadowing state
+      let mediaRecorder = null;
+      let activeStream = null;
+      let recordingItemId = null;
+      let recordingChunks = [];
+      let recordingTimer = null;
+      let recordingSeconds = 0;
+      let activeAudioEl = null;
+      let recordings = {}; // { itemId: { url, duration, asrText, asrResult, asrNote } }
+
+      // Speech Recognition
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      let recognition = null;
+      let latestTranscript = '';
+
+      /* ========================
+         DOM REFERENCES
+         ======================== */
+      const el = {
+        headerMastered: document.getElementById('headerMastered'),
+        headerStreak: document.getElementById('headerStreak'),
+        todayPracticeLabel: document.getElementById('todayPracticeLabel'),
+        progressPct: document.getElementById('progressPct'),
+        progressFill: document.getElementById('progressFill'),
+        ttsNotice: document.getElementById('ttsNotice'),
+        ttsNoticeText: document.getElementById('ttsNoticeText'),
+        closeTtsNotice: document.getElementById('closeTtsNotice'),
+        categoriesList: document.getElementById('categoriesList'),
+        playAllBtn: document.getElementById('playAllBtn'),
+        speedBtns: Array.from(document.querySelectorAll('.speed-btn')),
+        toggleZhBtn: document.getElementById('toggleZhBtn'),
+        toggleIpaBtn: document.getElementById('toggleIpaBtn'),
+        toggleTipBtn: document.getElementById('toggleTipBtn'),
+        voiceSelectRow: document.getElementById('voiceSelectRow'),
+        voiceSelect: document.getElementById('voiceSelect'),
+        sectionTitle: document.getElementById('sectionTitle'),
+        sectionDesc: document.getElementById('sectionDesc'),
+        hideMasteredToggle: document.getElementById('hideMasteredToggle'),
+        cardsList: document.getElementById('cardsList'),
+        toast: document.getElementById('toast'),
+        guideModal: document.getElementById('guideModal'),
+        openGuideBtn: document.getElementById('openGuideBtn'),
+        footerGuideBtn: document.getElementById('footerGuideBtn'),
+        closeGuideModalBtn: document.getElementById('closeGuideModalBtn'),
+        resetModal: document.getElementById('resetModal'),
+        resetProgressBtn: document.getElementById('resetProgressBtn'),
+        cancelResetBtn: document.getElementById('cancelResetBtn'),
+        confirmResetBtn: document.getElementById('confirmResetBtn')
+      };
+
+      /* ========================
+         TOAST HELPER
+         ======================== */
+      let toastTimer = null;
+      function showToast(msg, duration = 2200) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), duration);
+      }
+
+      /* ========================
+         SPEECH SYNTHESIS (fr-FR)
+         ======================== */
+      const hasSpeechSynthesis = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+
+      function loadVoices() {
+        if (!hasSpeechSynthesis) {
+          el.ttsNoticeText.textContent = '当前浏览器不支持 Web Speech API 语音朗读功能。建议使用最新版 Chrome、Edge 或 Safari 体验听读与跟读。';
+          el.ttsNotice.classList.add('visible');
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        frenchVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+        // Prefer fr-FR first
+        frenchVoices.sort((a, b) => {
+          const aFr = a.lang.toLowerCase() === 'fr-fr' ? 0 : 1;
+          const bFr = b.lang.toLowerCase() === 'fr-fr' ? 0 : 1;
+          return aFr - bFr;
+        });
+
+        if (voices.length > 0 && frenchVoices.length === 0) {
+          el.ttsNotice.classList.add('visible');
+          el.voiceSelectRow.classList.remove('visible');
+        } else if (frenchVoices.length > 0) {
+          el.ttsNotice.classList.remove('visible');
+          if (!state.selectedVoiceURI || !frenchVoices.some(v => v.voiceURI === state.selectedVoiceURI)) {
+            state.selectedVoiceURI = frenchVoices[0].voiceURI;
+          }
+          if (frenchVoices.length > 1) {
+            el.voiceSelect.innerHTML = frenchVoices
+              .map(v => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === state.selectedVoiceURI ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`)
+              .join('');
+            el.voiceSelectRow.classList.add('visible');
+          } else {
+            el.voiceSelectRow.classList.remove('visible');
+          }
+        }
+      }
+
+      if (hasSpeechSynthesis) {
+        loadVoices();
+        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+          window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        // Fallback check after delay for browsers that populate lazily
+        setTimeout(() => {
+          if (frenchVoices.length === 0) loadVoices();
+        }, 800);
+      } else {
+        loadVoices();
+      }
+
+      function stopAllAudioPlayback() {
+        clearTimeout(loopTimer);
+        loopTimer = null;
+        isPlayingAll = false;
+        playAllQueue = [];
+        playAllIndex = 0;
+        activePlayId = null;
+        if (hasSpeechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (activeAudioEl) {
+          try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+          activeAudioEl = null;
+        }
+        updatePlayAllBtnUI();
+        updateActiveCardHighlight();
+      }
+
+      function speakSentence(item, options = {}) {
+        const { fromPlayAll = false, fromLoop = false } = options;
+        if (!hasSpeechSynthesis) {
+          showToast('当前浏览器不支持语音合成朗读');
+          return;
+        }
+
+        // Pause any user recording playback
+        if (activeAudioEl) {
+          try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+          activeAudioEl = null;
+        }
+
+        // Stop previous TTS without breaking play-all/loop mode
+        clearTimeout(loopTimer);
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+
+        activePlayId = item.id;
+        updateActiveCardHighlight();
+        updatePlayAllBtnUI();
+
+        if (!fromPlayAll && !fromLoop) {
+          recordActivity();
+        }
+
+        const utter = new SpeechSynthesisUtterance(item.fr);
+        utter.lang = 'fr-FR';
+        utter.rate = state.speed;
+        const chosen = frenchVoices.find(v => v.voiceURI === state.selectedVoiceURI) || frenchVoices[0];
+        if (chosen) {
+          utter.voice = chosen;
+          utter.lang = chosen.lang;
+        }
+
+        utter.onend = () => {
+          if (activePlayId !== item.id) return;
+          if (loopingId === item.id) {
+            loopTimer = setTimeout(() => {
+              if (loopingId === item.id) {
+                speakSentence(item, { fromLoop: true });
+              }
+            }, 1100);
+          } else if (isPlayingAll) {
+            playAllIndex += 1;
+            if (playAllIndex < playAllQueue.length) {
+              loopTimer = setTimeout(() => {
+                if (!isPlayingAll) return;
+                const next = playAllQueue[playAllIndex];
+                scrollToCard(next.id);
+                speakSentence(next, { fromPlayAll: true });
+              }, 750);
+            } else {
+              isPlayingAll = false;
+              activePlayId = null;
+              updatePlayAllBtnUI();
+              updateActiveCardHighlight();
+              showToast('本组全部播放完成');
+            }
+          } else {
+            activePlayId = null;
+            updateActiveCardHighlight();
+          }
+        };
+
+        utter.onerror = () => {
+          if (activePlayId !== item.id) return;
+          activePlayId = null;
+          isPlayingAll = false;
+          updatePlayAllBtnUI();
+          updateActiveCardHighlight();
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          showToast('播放失败，请点击重试');
+        }
+      }
+
+      function scrollToCard(itemId) {
+        const node = document.querySelector(`[data-card-id="${itemId}"]`);
+        if (node) {
+          node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function updatePlayAllBtnUI() {
+        if (isPlayingAll) {
+          el.playAllBtn.classList.add('playing');
+          el.playAllBtn.innerHTML = `
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1"></rect>
+            </svg>
+            <span>停止连播</span>
+          `;
+        } else {
+          el.playAllBtn.classList.remove('playing');
+          el.playAllBtn.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>全部连播</span>
+          `;
+        }
+      }
+
+      function updateActiveCardHighlight() {
+        document.querySelectorAll('.sentence-card').forEach(card => {
+          const cid = card.getAttribute('data-card-id');
+          const playing = cid === activePlayId;
+          card.classList.toggle('is-playing', playing);
+          const playBtn = card.querySelector('.play-btn');
+          if (playBtn) {
+            playBtn.classList.toggle('active', playing);
+            playBtn.innerHTML = playing
+              ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg><span>停止</span>`
+              : `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>原音朗读</span>`;
+          }
+          const loopBtn = card.querySelector('.loop-btn');
+          if (loopBtn) {
+            loopBtn.classList.toggle('active', cid === loopingId);
+          }
+        });
+      }
+
+      /* ========================
+         SHADOWING & RECORDING
+         ======================== */
+      function normalizeFrench(str) {
+        return (str || '')
+          .toLowerCase()
+          .replace(/[’‘]/g, "'")
+          .replace(/[.,!?;:"()«»—–-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stripAccents(str) {
+        return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function compareTranscript(target, spoken) {
+        const targetWords = normalizeFrench(target).split(' ').filter(Boolean);
+        const spokenWords = normalizeFrench(spoken).split(' ').filter(Boolean).map(stripAccents);
+        const spokenSet = new Set(spokenWords);
+
+        let matched = 0;
+        const details = targetWords.map(w => {
+          const normW = stripAccents(w);
+          const ok = spokenSet.has(normW) || spokenWords.some(sw => sw === normW.replace("'", ''));
+          if (ok) matched += 1;
+          return { word: w, ok };
+        });
+
+        const score = targetWords.length > 0 ? Math.round((matched / targetWords.length) * 100) : 0;
+        return { score, details };
+      }
+
+      async function startRecording(item) {
+        // Stop any reference playback first
+        loopingId = null;
+        stopAllAudioPlayback();
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('当前浏览器不支持录音功能，请尝试最新版 Chrome 或 Safari', 3000);
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          activeStream = stream;
+          recordingChunks = [];
+          recordingItemId = item.id;
+          recordingSeconds = 0;
+          latestTranscript = '';
+
+          // Pick safe mimeType
+          let options = {};
+          if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+            options.mimeType = 'audio/webm;codecs=opus';
+          } else if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) {
+            options.mimeType = 'audio/webm';
+          } else if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/mp4')) {
+            options.mimeType = 'audio/mp4';
+          }
+
+          mediaRecorder = new MediaRecorder(stream, options);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) {
+              recordingChunks.push(ev.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            const finalId = recordingItemId;
+            const duration = Math.max(1, recordingSeconds);
+            const mime = mediaRecorder && mediaRecorder.mimeType ? mediaRecorder.mimeType : 'audio/webm';
+            const blob = new Blob(recordingChunks, { type: mime });
+            if (recordings[finalId] && recordings[finalId].url) {
+              URL.revokeObjectURL(recordings[finalId].url);
+            }
+            const url = URL.createObjectURL(blob);
+
+            let asrResult = null;
+            let asrNote = '';
+            if (latestTranscript && latestTranscript.trim().length > 0) {
+              asrResult = compareTranscript(item.fr, latestTranscript);
+            } else if (!SpeechRecognitionAPI) {
+              asrNote = '已保存你的跟读录音（当前浏览器不支持自动语音识别校验，可点击回放与原音对比）';
+            } else {
+              asrNote = '已保存你的跟读录音（未识别到清晰文字，仍可点击回放对比）';
+            }
+
+            recordings[finalId] = {
+              url,
+              duration,
+              asrText: latestTranscript.trim(),
+              asrResult,
+              asrNote
+            };
+
+            cleanupStream();
+            recordingItemId = null;
+            recordActivity();
+            renderCards();
+            showToast('录音完成，可点击「我的录音」对比原音');
+          };
+
+          // Optional Speech Recognition (fr-FR)
+          if (SpeechRecognitionAPI) {
+            try {
+              recognition = new SpeechRecognitionAPI();
+              recognition.lang = 'fr-FR';
+              recognition.interimResults = true;
+              recognition.continuous = true;
+              recognition.onresult = (event) => {
+                let text = '';
+                for (let i = 0; i < event.results.length; i++) {
+                  text += event.results[i][0].transcript + ' ';
+                }
+                latestTranscript = text.trim();
+              };
+              recognition.onerror = () => {
+                // Fail silently; MediaRecorder continues cleanly
+              };
+              recognition.start();
+            } catch (err) {
+              recognition = null;
+            }
+          }
+
+          mediaRecorder.start();
+          recordingTimer = setInterval(() => {
+            recordingSeconds += 1;
+            const timerEl = document.querySelector(`[data-rec-timer="${item.id}"]`);
+            if (timerEl) {
+              timerEl.textContent = formatTime(recordingSeconds);
+            }
+            // Safety cap at 30 seconds
+            if (recordingSeconds >= 30) {
+              stopRecording();
+            }
+          }, 1000);
+
+          renderCards();
+        } catch (err) {
+          cleanupStream();
+          recordingItemId = null;
+          if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+            showToast('麦克风权限被拒绝，请在浏览器地址栏允许访问后重试', 3200);
+          } else {
+            showToast('无法启动麦克风录音，请检查设备权限', 3000);
+          }
+          renderCards();
+        }
+      }
+
+      function stopRecording() {
+        clearInterval(recordingTimer);
+        recordingTimer = null;
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+          recognition = null;
+        }
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          try { mediaRecorder.stop(); } catch (e) {}
+        } else {
+          cleanupStream();
+          recordingItemId = null;
+          renderCards();
+        }
+      }
+
+      function cleanupStream() {
+        if (activeStream) {
+          activeStream.getTracks().forEach(t => {
+            try { t.stop(); } catch (e) {}
+          });
+          activeStream = null;
+        }
+      }
+
+      function playUserRecording(itemId) {
+        const rec = recordings[itemId];
+        if (!rec || !rec.url) return;
+        stopAllAudioPlayback();
+        const audio = new Audio(rec.url);
+        activeAudioEl = audio;
+        audio.onended = () => {
+          if (activeAudioEl === audio) activeAudioEl = null;
+        };
+        audio.onerror = () => {
+          showToast('回放失败，请重新录制');
+          activeAudioEl = null;
+        };
+        audio.play().catch(() => {
+          showToast('浏览器拦截了音频播放，请再点一次');
+        });
+      }
+
+      function deleteUserRecording(itemId) {
+        if (recordings[itemId] && recordings[itemId].url) {
+          URL.revokeObjectURL(recordings[itemId].url);
+        }
+        delete recordings[itemId];
+        renderCards();
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      /* ========================
+         FILTERING & RENDERING
+         ======================== */
+      function getVisibleItems() {
+        let base = [];
+        if (state.activeCategory === 'saved') {
+          base = ALL_ITEMS.filter(item => bookmarkedSet.has(item.id));
+        } else {
+          const cat = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
+          base = cat.items.map(item => ({ ...item, categoryId: cat.id, categoryName: cat.name }));
+        }
+        if (state.hideMastered) {
+          base = base.filter(item => !masteredSet.has(item.id));
+        }
+        return base;
+      }
+
+      function renderProgress() {
+        const total = ALL_ITEMS.length;
+        const done = masteredSet.size;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        el.headerMastered.textContent = `${done}/${total}`;
+        el.headerStreak.textContent = `${state.streak || 0}天`;
+        el.progressPct.textContent = `${pct}%`;
+        el.progressFill.style.width = `${pct}%`;
+        el.todayPracticeLabel.textContent = `今日已练习 ${state.todayCount || 0} 次 · 无需登录，进度自动保存在本地浏览器`;
+      }
+
+      function renderCategories() {
+        const parts = CATEGORIES.map(cat => {
+          const doneInCat = cat.items.filter(i => masteredSet.has(i.id)).length;
+          const active = state.activeCategory === cat.id ? 'active' : '';
+          return `
+            <button type="button" class="cat-pill ${active}" data-cat-id="${cat.id}">
+              <span>${escapeHtml(cat.name)}</span>
+              <span class="cat-count">${doneInCat}/${cat.items.length}</span>
+            </button>
+          `;
+        });
+
+        const savedActive = state.activeCategory === 'saved' ? 'active' : '';
+        parts.push(`
+          <button type="button" class="cat-pill saved-pill ${savedActive}" data-cat-id="saved">
+            <span class="star-dot">★</span>
+            <span>复习收藏</span>
+            <span class="cat-count">${bookmarkedSet.size}</span>
+          </button>
+        `);
+
+        el.categoriesList.innerHTML = parts.join('');
+      }
+
+      function renderToolbarState() {
+        el.speedBtns.forEach(btn => {
+          const spd = Number(btn.getAttribute('data-speed'));
+          btn.classList.toggle('active', Math.abs(spd - state.speed) < 0.01);
+        });
+
+        el.toggleZhBtn.classList.toggle('active', state.showZh);
+        el.toggleZhBtn.setAttribute('aria-pressed', String(state.showZh));
+        el.toggleZhBtn.textContent = state.showZh ? '中文：开' : '中文：隐';
+
+        el.toggleIpaBtn.classList.toggle('active', state.showIpa);
+        el.toggleIpaBtn.setAttribute('aria-pressed', String(state.showIpa));
+        el.toggleIpaBtn.textContent = state.showIpa ? '音标：开' : '音标：隐';
+
+        el.toggleTipBtn.classList.toggle('active', state.showTip);
+        el.toggleTipBtn.setAttribute('aria-pressed', String(state.showTip));
+        el.toggleTipBtn.textContent = state.showTip ? '提示：开' : '提示：隐';
+
+        el.hideMasteredToggle.checked = state.hideMastered;
+      }
+
+      function renderCards() {
+        const isSavedTab = state.activeCategory === 'saved';
+        if (isSavedTab) {
+          el.sectionTitle.textContent = '复习收藏 / 生词句';
+          el.sectionDesc.textContent = '集中攻克标记星号的难点句子，随时听读与跟读对比。';
+        } else {
+          const cat = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
+          el.sectionTitle.textContent = cat.name;
+          el.sectionDesc.textContent = cat.desc;
+        }
+
+        const items = getVisibleItems();
+        if (items.length === 0) {
+          if (isSavedTab && bookmarkedSet.size === 0) {
+            el.cardsList.innerHTML = `
+              <div class="empty-state">
+                <h4>还没有收藏的生词句</h4>
+                <p>在任意句子右上角点击「☆」星标，即可加入这里进行重点复习。</p>
+                <button type="button" class="btn-secondary" id="goBackBtn">去浏览课程</button>
+              </div>
+            `;
+            const goBackBtn = document.getElementById('goBackBtn');
+            if (goBackBtn) {
+              goBackBtn.addEventListener('click', () => {
+                state.activeCategory = 'greetings';
+                saveState();
+                renderAll();
+              });
+            }
+          } else {
+            el.cardsList.innerHTML = `
+              <div class="empty-state">
+                <h4>本组句子已全部掌握</h4>
+                <p>非常棒！你可以取消勾选「仅看未掌握」重新复习，或切换到下一个场景。</p>
+                <button type="button" class="btn-secondary" id="showAllCardsBtn">显示全部句子</button>
+              </div>
+            `;
+            const showAllBtn = document.getElementById('showAllCardsBtn');
+            if (showAllBtn) {
+              showAllBtn.addEventListener('click', () => {
+                state.hideMastered = false;
+                saveState();
+                renderAll();
+              });
+            }
+          }
+          return;
+        }
+
+        el.cardsList.innerHTML = items.map((item, idx) => {
+          const isMastered = masteredSet.has(item.id);
+          const isBookmarked = bookmarkedSet.has(item.id);
+          const isPlaying = activePlayId === item.id;
+          const isLooping = loopingId === item.id;
+          const isRecording = recordingItemId === item.id;
+          const rec = recordings[item.id];
+          const localRev = revealedLocal[item.id] || {};
+
+          const showIpaNow = state.showIpa || localRev.ipa;
+          const showZhNow = state.showZh || localRev.zh;
+          const showTipNow = state.showTip || localRev.tip;
+
+          const hiddenButtons = [];
+          if (!showIpaNow) {
+            hiddenButtons.push(`<button type="button" class="hidden-mask" data-reveal="ipa" data-item-id="${item.id}">👁 查看音标</button>`);
+          }
+          if (!showZhNow) {
+            hiddenButtons.push(`<button type="button" class="hidden-mask" data-reveal="zh" data-item-id="${item.id}">👁 查看中文</button>`);
+          }
+          if (!showTipNow) {
+            hiddenButtons.push(`<button type="button" class="hidden-mask" data-reveal="tip" data-item-id="${item.id}">👁 查看发音提示</button>`);
+          }
+
+          let shadowHtml = '';
+          if (isRecording) {
+            shadowHtml = `
+              <div class="shadow-panel">
+                <div class="shadow-status-row">
+                  <div class="shadow-status recording">
+                    <span class="record-dot" style="animation: pulseDot 1s infinite ease-in-out;"></span>
+                    <span>正在录音跟读... <span data-rec-timer="${item.id}">${formatTime(recordingSeconds)}</span></span>
+                  </div>
+                  <button type="button" class="mini-audio-btn" data-action="stop-record" data-item-id="${item.id}">
+                    停止并保存
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (rec) {
+            let asrBlock = '';
+            if (rec.asrResult) {
+              const score = rec.asrResult.score;
+              const scoreClass = score >= 80 ? 'high' : score >= 50 ? 'mid' : 'low';
+              const chips = rec.asrResult.details
+                .map(d => `<span class="word-chip ${d.ok ? 'ok' : 'miss'}">${escapeHtml(d.word)}</span>`)
+                .join('');
+              asrBlock = `
+                <div class="asr-box">
+                  <div class="asr-header">
+                    <span>语音识别参考：<strong>${escapeHtml(rec.asrText)}</strong></span>
+                    <span class="asr-score ${scoreClass}">匹配度 ${score}%</span>
+                  </div>
+                  <div class="asr-words">${chips}</div>
+                </div>
+              `;
+            } else if (rec.asrNote) {
+              asrBlock = `<div class="asr-box">${escapeHtml(rec.asrNote)}</div>`;
+            }
+
+            shadowHtml = `
+              <div class="shadow-panel">
+                <div class="shadow-status-row">
+                  <div class="shadow-status ready">
+                    <span>● 录音已就绪（${rec.duration}秒）</span>
+                  </div>
+                  <div class="shadow-compare-btns">
+                    <button type="button" class="mini-audio-btn" data-action="play" data-item-id="${item.id}">
+                      🔊 听原音
+                    </button>
+                    <button type="button" class="mini-audio-btn user-play" data-action="play-user" data-item-id="${item.id}">
+                      ▶ 我的录音
+                    </button>
+                    <button type="button" class="mini-audio-btn danger-ghost" data-action="del-user" data-item-id="${item.id}" title="删除录音">
+                      清除
+                    </button>
+                  </div>
+                </div>
+                ${asrBlock}
+              </div>
+            `;
+          }
+
+          return `
+            <article class="sentence-card ${isPlaying ? 'is-playing' : ''} ${isMastered ? 'is-mastered' : ''}" data-card-id="${item.id}">
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="card-index">${String(idx + 1).padStart(2, '0')}</span>
+                  ${isSavedTab ? `<span class="tag-badge cat-label">${escapeHtml(item.categoryName)}</span>` : ''}
+                  <span class="tag-badge">${escapeHtml(item.tag)}</span>
+                  ${isMastered ? `<span class="mastered-badge">✓ 已掌握</span>` : ''}
+                </div>
+                <div class="card-corner-actions">
+                  <button type="button" class="mini-icon-btn ${isBookmarked ? 'bookmarked' : ''}" data-action="bookmark" data-item-id="${item.id}" title="${isBookmarked ? '取消收藏' : '加入复习收藏'}" aria-label="${isBookmarked ? '取消收藏' : '加入复习收藏'}">
+                    ${isBookmarked ? '★' : '☆'}
+                  </button>
+                  <button type="button" class="mini-icon-btn ${isMastered ? 'mastered' : ''}" data-action="master" data-item-id="${item.id}" title="${isMastered ? '取消已掌握' : '标记为已掌握'}" aria-label="${isMastered ? '取消已掌握' : '标记为已掌握'}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fr-text" data-action="play" data-item-id="${item.id}" title="点击朗读">${escapeHtml(item.fr)}</div>
+
+              ${showIpaNow ? `<div class="ipa-line">${escapeHtml(item.ipa)}</div>` : ''}
+              ${showZhNow ? `<div class="zh-line">${escapeHtml(item.zh)}</div>` : ''}
+              ${showTipNow ? `<div class="tip-box"><strong>发音提示：</strong>${item.tip}</div>` : ''}
+              ${hiddenButtons.length > 0 ? `<div class="hidden-stack">${hiddenButtons.join('')}</div>` : ''}
+
+              <div class="card-actions">
+                <button type="button" class="action-btn play-btn ${isPlaying ? 'active' : ''}" data-action="play" data-item-id="${item.id}">
+                  ${isPlaying
+                    ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg><span>停止</span>`
+                    : `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>原音朗读</span>`
+                  }
+                </button>
+
+                <button type="button" class="action-btn loop-btn ${isLooping ? 'active' : ''}" data-action="loop" data-item-id="${item.id}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                  <span>${isLooping ? '循环中' : '单句循环'}</span>
+                </button>
+
+                <button type="button" class="action-btn record-btn ${isRecording ? 'recording' : ''}" data-action="${isRecording ? 'stop-record' : 'record'}" data-item-id="${item.id}">
+                  <span class="record-dot" aria-hidden="true"></span>
+                  <span>${isRecording ? '停止录音' : (rec ? '重新跟读' : '录音跟读')}</span>
+                </button>
+              </div>
+
+              ${shadowHtml}
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderProgress();
+        renderCategories();
+        renderToolbarState();
+        renderCards();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ========================
+         EVENT HANDLERS
+         ======================== */
+      el.categoriesList.addEventListener('click', (e) => {
+        const pill = e.target.closest('.cat-pill');
+        if (!pill) return;
+        const catId = pill.getAttribute('data-cat-id');
+        if (!catId || catId === state.activeCategory) return;
+        loopingId = null;
+        stopAllAudioPlayback();
+        state.activeCategory = catId;
+        revealedLocal = {};
+        saveState();
+        renderAll();
+      });
+
+      el.playAllBtn.addEventListener('click', () => {
+        if (isPlayingAll) {
+          stopAllAudioPlayback();
+          return;
+        }
+        const items = getVisibleItems();
+        if (items.length === 0) {
+          showToast('当前列表没有可播放的句子');
+          return;
+        }
+        loopingId = null;
+        isPlayingAll = true;
+        playAllQueue = items;
+        playAllIndex = 0;
+        recordActivity();
+        scrollToCard(items[0].id);
+        speakSentence(items[0], { fromPlayAll: true });
+      });
+
+      el.speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spd = Number(btn.getAttribute('data-speed'));
+          state.speed = spd;
+          saveState();
+          renderToolbarState();
+          showToast(`朗读语速已设为 ${spd}x`);
+        });
+      });
+
+      el.toggleZhBtn.addEventListener('click', () => {
+        state.showZh = !state.showZh;
+        if (state.showZh) Object.keys(revealedLocal).forEach(k => delete revealedLocal[k].zh);
+        saveState();
+        renderToolbarState();
+        renderCards();
+      });
+
+      el.toggleIpaBtn.addEventListener('click', () => {
+        state.showIpa = !state.showIpa;
+        if (state.showIpa) Object.keys(revealedLocal).forEach(k => delete revealedLocal[k].ipa);
+        saveState();
+        renderToolbarState();
+        renderCards();
+      });
+
+      el.toggleTipBtn.addEventListener('click', () => {
+        state.showTip = !state.showTip;
+        if (state.showTip) Object.keys(revealedLocal).forEach(k => delete revealedLocal[k].tip);
+        saveState();
+        renderToolbarState();
+        renderCards();
+      });
+
+      el.hideMasteredToggle.addEventListener('change', (e) => {
+        state.hideMastered = e.target.checked;
+        saveState();
+        renderCards();
+      });
+
+      el.voiceSelect.addEventListener('change', (e) => {
+        state.selectedVoiceURI = e.target.value;
+        saveState();
+        showToast('已切换法语发音人');
+      });
+
+      el.closeTtsNotice.addEventListener('click', () => {
+        el.ttsNotice.classList.remove('visible');
+      });
+
+      // Delegated Card Actions
+      el.cardsList.addEventListener('click', (e) => {
+        const revealBtn = e.target.closest('[data-reveal]');
+        if (revealBtn) {
+          const id = revealBtn.getAttribute('data-item-id');
+          const field = revealBtn.getAttribute('data-reveal');
+          if (!revealedLocal[id]) revealedLocal[id] = {};
+          revealedLocal[id][field] = true;
+          renderCards();
+          return;
+        }
+
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.getAttribute('data-action');
+        const itemId = actionEl.getAttribute('data-item-id');
+        const item = ALL_ITEMS.find(i => i.id === itemId);
+        if (!item) return;
+
+        if (action === 'play') {
+          if (activePlayId === itemId && !isPlayingAll) {
+            loopingId = null;
+            stopAllAudioPlayback();
+          } else {
+            if (isPlayingAll) isPlayingAll = false;
+            if (loopingId && loopingId !== itemId) loopingId = null;
+            speakSentence(item);
+          }
+        } else if (action === 'loop') {
+          if (loopingId === itemId) {
+            loopingId = null;
+            stopAllAudioPlayback();
+            renderCards();
+            showToast('已关闭单句循环');
+          } else {
+            isPlayingAll = false;
+            loopingId = itemId;
+            speakSentence(item);
+            renderCards();
+            showToast('已开启单句循环，再次点击停止');
+          }
+        } else if (action === 'record') {
+          startRecording(item);
+        } else if (action === 'stop-record') {
+          stopRecording();
+        } else if (action === 'play-user') {
+          playUserRecording(itemId);
+        } else if (action === 'del-user') {
+          deleteUserRecording(itemId);
+          showToast('已清除录音');
+        } else if (action === 'bookmark') {
+          if (bookmarkedSet.has(itemId)) {
+            bookmarkedSet.delete(itemId);
+            showToast('已从复习收藏移除');
+          } else {
+            bookmarkedSet.add(itemId);
+            recordActivity();
+            showToast('已加入复习收藏');
+          }
+          state.bookmarked = Array.from(bookmarkedSet);
+          saveState();
+          renderCategories();
+          renderCards();
+        } else if (action === 'master') {
+          if (masteredSet.has(itemId)) {
+            masteredSet.delete(itemId);
+            showToast('已取消掌握标记');
+          } else {
+            masteredSet.add(itemId);
+            recordActivity();
+            showToast('已标记为掌握');
+          }
+          state.mastered = Array.from(masteredSet);
+          saveState();
+          renderProgress();
+          renderCategories();
+          renderCards();
+        }
+      });
+
+      // Modals
+      function openModal(modalEl) {
+        modalEl.classList.add('open');
+      }
+      function closeModal(modalEl) {
+        modalEl.classList.remove('open');
+      }
+
+      el.openGuideBtn.addEventListener('click', () => openModal(el.guideModal));
+      el.footerGuideBtn.addEventListener('click', () => openModal(el.guideModal));
+      el.closeGuideModalBtn.addEventListener('click', () => closeModal(el.guideModal));
+      el.guideModal.addEventListener('click', (e) => {
+        if (e.target === el.guideModal) closeModal(el.guideModal);
+      });
+
+      el.resetProgressBtn.addEventListener('click', () => openModal(el.resetModal));
+      el.cancelResetBtn.addEventListener('click', () => closeModal(el.resetModal));
+      el.resetModal.addEventListener('click', (e) => {
+        if (e.target === el.resetModal) closeModal(el.resetModal);
+      });
+      el.confirmResetBtn.addEventListener('click', () => {
+        loopingId = null;
+        stopAllAudioPlayback();
+        masteredSet.clear();
+        bookmarkedSet.clear();
+        state = defaultState();
+        saveState();
+        closeModal(el.resetModal);
+        renderAll();
+        showToast('本地学习进度已重置');
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
